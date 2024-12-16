@@ -1,0 +1,49 @@
+predefined_positions:
+  deploy:
+    joint_names:
+      - "bluerov/alpha_axis_a"
+      - "bluerov/alpha_axis_b"
+      - "bluerov/alpha_axis_c"
+      - "bluerov/alpha_axis_d"
+      - "bluerov/alpha_axis_e"
+    positions: [0.0, 0.7853, -0.7853, 0.0, -1.57]
+
+predefined_trajectories:
+  say_hi:
+    joint_names:
+      - "bluerov/alpha_axis_a"
+      - "bluerov/alpha_axis_b"
+      - "bluerov/alpha_axis_c"
+      - "bluerov/alpha_axis_d"
+      - "bluerov/alpha_axis_e"
+    points:
+      - positions: [0.0, 0.9, 0.7, 0.0, -1.6]
+        velocities: [0.0, 0.0, 0.0, 0.0, 0.0]
+        time_from_start:
+          sec: 2
+          nanosec: 0
+      - positions: [0.0, 0.7, 0.4, 0.0, -1.3]
+        velocities: [0.0, 0.0, 0.0, 0.0, 0.0]
+        time_from_start:
+          sec: 4
+          nanosec: 0
+      - positions: [0.0, 1.1, 1.0, 0.0, -1.9]
+        velocities: [0.0, 0.0, 0.0, 0.0, 0.0]
+        time_from_start:
+          sec: 7
+          nanosec: 0
+      - positions: [0.0, 0.7, 0.4, 0.0, -1.3]
+        velocities: [0.0, 0.0, 0.0, 0.0, 0.0]
+        time_from_start:
+          sec: 10
+          nanosec: 0
+      - positions: [0.0, 1.1, 1.0, 0.0, -1.9]
+        velocities: [0.0, 0.0, 0.0, 0.0, 0.0]
+        time_from_start:
+          sec: 13
+          nanosec: 0
+      - positions: [0.0, 0.9, 0.7, 0.0, -1.6]
+        velocities: [0.0, 0.0, 0.0, 0.0, 0.0]
+        time_from_start:
+          sec: 15
+          nanosec: 0

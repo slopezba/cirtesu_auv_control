@@ -1,7 +1,8 @@
 #include <rclcpp/rclcpp.hpp>
 #include <rclcpp_action/rclcpp_action.hpp>
 #include <control_msgs/action/follow_joint_trajectory.hpp>
-#include <std_srvs/srv/set_bool.hpp>
+#include "cirtesu_msg/srv/predefined_position.hpp"
+
 #include <map>
 #include <string>
 #include <vector>
@@ -27,7 +28,7 @@ public:
     action_client_->wait_for_action_server();
     RCLCPP_INFO(this->get_logger(), "Action server ready.");
 
-    service_pp_ = this->create_service<std_srvs::srv::SetBool>("goto",
+    service_pp_ = this->create_service<cirtesu_msg::srv::PredefinedPosition>("goto",
                                                                std::bind(&PredefinedPositions::pp_callback, this, std::placeholders::_1, std::placeholders::_2));
 
     RCLCPP_INFO(this->get_logger(), "Ready to accept 'goto' requests!");
@@ -35,7 +36,7 @@ public:
 
 private:
   rclcpp_action::Client<FollowJointTrajectory>::SharedPtr action_client_;
-  rclcpp::Service<std_srvs::srv::SetBool>::SharedPtr service_pp_;
+  rclcpp::Service<cirtesu_msg::srv::PredefinedPosition>::SharedPtr service_pp_;
   std::map<std::string, PredefinedPose> predefined_poses_;
 
   bool load_pose_from_params(const std::string &pose_name, PredefinedPose &pose)
@@ -51,7 +52,7 @@ private:
     return true;
   }
 
-  void send_goal(const PredefinedPose &pose, std::shared_ptr<std_srvs::srv::SetBool::Response> response)
+  void send_goal(const PredefinedPose &pose, std::shared_ptr<cirtesu_msg::srv::PredefinedPosition::Response> response)
   {
     auto goal_msg = FollowJointTrajectory::Goal();
     goal_msg.trajectory.joint_names = pose.joint_names;
@@ -69,17 +70,14 @@ private:
           case rclcpp_action::ResultCode::ABORTED:
             RCLCPP_ERROR(this->get_logger(), "Action aborted.");
             response->success = false;
-            response->message = "Action aborted.";
             break;
           case rclcpp_action::ResultCode::CANCELED:
             RCLCPP_WARN(this->get_logger(), "Action canceled.");
             response->success = false;
-            response->message = "Action canceled.";
             break;
           default:
             RCLCPP_ERROR(this->get_logger(), "Unknown result code.");
             response->success = false;
-            response->message = "Unknown result code.";
             break;
           }
         };
@@ -87,10 +85,10 @@ private:
     action_client_->async_send_goal(goal_msg, send_goal_options);
   }
 
-  void pp_callback(const std::shared_ptr<std_srvs::srv::SetBool::Request> request,
-                   std::shared_ptr<std_srvs::srv::SetBool::Response> response)
+  void pp_callback(const std::shared_ptr<cirtesu_msg::srv::PredefinedPosition::Request> request,
+                   std::shared_ptr<cirtesu_msg::srv::PredefinedPosition::Response> response)
   {
-    std::string pose_name = request->data ? "pose_1" : "pose_2"; // Ejemplo de nombres de poses
+    std::string pose_name = request->position;
 
     auto it = predefined_poses_.find(pose_name);
     if (it == predefined_poses_.end())
@@ -99,7 +97,6 @@ private:
       if (!load_pose_from_params(pose_name, new_pose))
       {
         response->success = false;
-        response->message = "Predefined pose not found.";
         return;
       }
       predefined_poses_[pose_name] = new_pose;

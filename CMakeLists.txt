@@ -9,6 +9,11 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclpy REQUIRED)
+find_package(rclcpp_action REQUIRED)
+find_package(control_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
+find_package(cirtesu_msg REQUIRED)
+find_package(trajectory_msgs REQUIRED)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -22,18 +27,21 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
-add_executable(cirtesu_auv_cpp_node src/cpp/cirtesu_auv_cpp_node.cpp)
-ament_target_dependencies(cirtesu_auv_cpp_node rclcpp)
+add_executable(predefined_positions src/predefined_positions.cpp)
+ament_target_dependencies(predefined_positions
+  rclcpp
+  rclcpp_action
+  control_msgs
+  std_srvs
+  trajectory_msgs
+  cirtesu_msg
+)
 install(TARGETS
-  cirtesu_auv_cpp_node
+  predefined_positions
   DESTINATION lib/${PROJECT_NAME})
 
-install(
-  PROGRAMS
-    scripts/cirtesu_auv_py_node.py
-  DESTINATION lib/${PROJECT_NAME}
+install(DIRECTORY config launch
+  DESTINATION share/${PROJECT_NAME}/
 )
-
-ament_python_install_package(${PROJECT_NAME})
 
 ament_package()
