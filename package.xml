@@ -18,6 +18,11 @@
   <depend>std_srvs</depend>
   <depend>trajectory_msgs</depend>
   <depend>cirtesu_msg</depend>
+  <depend>geometry_msgs</depend>
+  <depend>moveit_ros_planning_interface</depend>
+  <depend>moveit_core</depend>
+  <depend>orocos_kdl</depend>
+  <depend>kdl_parser</depend>
 
   <export>
     <build_type>ament_cmake</build_type>

@@ -14,6 +14,12 @@ find_package(control_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
 find_package(cirtesu_msg REQUIRED)
 find_package(trajectory_msgs REQUIRED)
+find_package(moveit_ros_planning_interface REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(moveit_core REQUIRED)
+find_package(moveit_ros_planning REQUIRED)
+find_package(orocos_kdl REQUIRED)
+find_package(kdl_parser REQUIRED)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -27,17 +33,13 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
-add_executable(predefined_positions src/predefined_positions.cpp)
-ament_target_dependencies(predefined_positions
-  rclcpp
-  rclcpp_action
-  control_msgs
-  std_srvs
-  trajectory_msgs
-  cirtesu_msg
-)
+# add_executable(kdl_ik_solver src/kdl_ik_solver.cpp)
+# ament_target_dependencies(kdl_ik_solver rclcpp orocos_kdl kdl_parser)
+add_executable(ik_alpha_moveit_planning src/ik_alpha_moveit_planning.cpp)
+ament_target_dependencies(ik_alpha_moveit_planning rclcpp geometry_msgs moveit_ros_planning_interface)
 install(TARGETS
-  predefined_positions
+# kdl_ik_solver
+ik_alpha_moveit_planning
   DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY config launch
